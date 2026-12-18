@@ -1,0 +1,56 @@
+/* Pattern Quest — shared design system (comic pop-art, 2.5D, calm canvas + neon accents) */
+:root{
+  --ink:#1B1B2F; --cream:#FFF7E8; --paper:#FFFFFF; --muted:#4A4A63;
+  --pink:#FF4F8B; --yellow:#FFD23F; --blue:#3DA5FF; --green:#2ED47A; --purple:#8A5CFF; --orange:#FF8A3D;
+  --font-fx:'Bangers',system-ui,sans-serif; --font-h:'Baloo 2','Nunito',system-ui,sans-serif;
+  --r:26px; --sh:8px 8px 0 var(--ink); --sh-s:4px 4px 0 var(--ink);
+  --ease-pop:cubic-bezier(.3,1.6,.5,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{font:700 18px/1.45 var(--font-h);color:var(--ink);background:var(--cream);min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(rgba(27,27,47,.07) 1.4px,transparent 1.6px) 0 0/14px 14px,
+    radial-gradient(circle at 12% 18%,rgba(255,210,63,.28),transparent 42%),
+    radial-gradient(circle at 88% 82%,rgba(61,165,255,.20),transparent 45%),
+    radial-gradient(circle at 85% 10%,rgba(255,79,139,.14),transparent 35%)}
+h1,h2,h3{font-family:var(--font-h);font-weight:800;line-height:1.1;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.fx{font-family:var(--font-fx);letter-spacing:1.5px;font-weight:400}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px;border-radius:12px}
+
+/* panels */
+.panel{background:var(--paper);border:4px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);position:relative}
+.panel.halftone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(rgba(27,27,47,.06) 1.2px,transparent 1.4px) 0 0/10px 10px}
+
+/* tactile push buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;min-width:56px;padding:10px 24px;
+  font:800 1.25rem/1 var(--font-h);text-decoration:none;cursor:pointer;user-select:none;
+  background:var(--yellow);border:4px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);
+  transform:translateY(0);transition:transform .12s var(--ease-pop),box-shadow .12s,filter .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--ink);filter:saturate(1.15)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 6px 0 var(--ink)}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.green{background:var(--green)}
+.btn.purple{background:var(--purple);color:#fff}
+.btn.white{background:#fff}
+.btn.big{min-height:72px;font-size:1.6rem;padding:14px 36px;border-radius:22px}
+.btn.small{min-height:48px;font-size:1.05rem;padding:8px 16px;border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.btn.small:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+
+.tag{display:inline-block;font:800 .95rem/1 var(--font-h);padding:8px 14px;border:3px solid var(--ink);border-radius:99px;background:var(--yellow);box-shadow:var(--sh-s)}
+
+/* WhatsApp floating button */
+.wa-fab{position:fixed;right:14px;bottom:14px;z-index:60;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:#25D366;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);text-decoration:none;transition:transform .15s var(--ease-pop)}
+.wa-fab:hover{transform:translateY(-3px) rotate(-6deg)}
+.wa-fab svg{width:28px;height:28px}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
